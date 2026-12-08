@@ -11,18 +11,7 @@ Our research demonstrates the application of a graph-based rule mining system, R
 The repository is divided into two main directories corresponding to the two case studies presented in the paper.
 
 ### 1. `kg-microbe/`
-This directory contains the resources for identifying cultivation media for microbes based on their phenotypic traits. The rule-based approach enabled multi-relational path extraction, allowing for the prediction of media for organisms where direct links were missing in the source data[cite: 2].
-
-* **`data/`**: Contains the unfiltered dataset `kg-microbe.ttl` (tracked via Git LFS due to its size).
-* **`notebooks/`**: 
-  * `train_test_split.ipynb`: Handles the data partitioning into distinct training, validation, and testing sets while preventing data leakage.
-  * `ruleset_request_generator.ipynb`: Automates the generation of rule mining tasks.
-  * `rulemaker.json` & `support_rulemaker.json`: Templates used for rule generation.
-* **`pipelines/`**:
-  * `pruning.json`: Configuration for the data coverage pruning process to refine the candidate rules.
-  * `prediction.json`: Pipeline configuration for generating predictions for microbes without a specified medium.
-  * `evaluation.json`: Contains the complete evaluation metrics for the classification task.
-  * `display_rules.json`: Used for extracting and visualizing the discovered rules.
+The [KG-Microbe instructions](kg-microbe/README.md) document how to reproduce the 40-output cultivation-medium evaluation from the frozen graphs, fitted models, and predictions. The earlier 10-class notebooks and historical RDFRules configurations are in [legacy](kg-microbe/legacy/README.md).
 
 ### 2. `kg-covid19/`
 This directory contains the resources for finding drug repurposing candidates and exploring mechanistic pathways, such as how Telmisartan affects the Renin-Angiotensin System via the AGTR1 receptor[cite: 2].
@@ -51,7 +40,7 @@ This directory contains the resources for finding drug repurposing candidates an
 
 ### Usage
 1. Clone the repository and ensure Git LFS pulls the large data files located in the `data/` directories.
-2. For **KG-Microbe**, run the notebooks in `kg-microbe/notebooks/` to split the data, then feed the JSON configurations in `kg-microbe/pipelines/` to the RDFRules API.
+2. For **KG-Microbe**, follow the [frozen evaluation instructions](kg-microbe/README.md).
 3. For **KG-COVID-19**, use the pre-completed graphs in `kg-covid19/data/` alongside the JSON configurations in `kg-covid19/pipelines/` to replicate the rule discovery processes via RDFRules.
 
 ---

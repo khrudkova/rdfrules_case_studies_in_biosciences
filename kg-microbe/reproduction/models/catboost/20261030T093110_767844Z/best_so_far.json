@@ -1,0 +1,18 @@
+{
+  "key": [
+    0.7026699029126213,
+    -900,
+    -7,
+    -7
+  ],
+  "trial": 7,
+  "params": {
+    "depth": 7,
+    "learning_rate": 0.026679501724174225,
+    "l2_leaf_reg": 4.669765348543248,
+    "random_strength": 9.780580790165189,
+    "bagging_temperature": 3.122910558676762
+  },
+  "tree_count": 900,
+  "validation_hits_at_1": 0.7026699029126213
+}

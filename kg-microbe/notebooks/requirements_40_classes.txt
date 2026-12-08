@@ -1,0 +1,9 @@
+# Install into the Jupyter kernel's environment; exact run versions are saved in artifacts.
+numpy>=1.26,<3
+pandas>=2,<4
+scipy>=1.11,<2
+scikit-learn>=1.4,<2
+catboost>=1.2.10,<2
+optuna>=4,<6
+rdflib>=7,<8
+joblib>=1.3,<2
