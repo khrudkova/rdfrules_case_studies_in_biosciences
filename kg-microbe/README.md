@@ -19,9 +19,17 @@ The expected fixed-reference counts are 272 for CatBoost, 219 for CART, 257 for 
 
 - `data/` contains the frozen classification graphs, node and edge tables, and the original tabular TSVs used to recover the cohort and feature schema. `data/original_val.ttl` preserves the separate RDF validation partition. The tabular notebooks use the frozen validation TSV.
 - `notebooks/` contains the 40-output CatBoost and CART notebooks and their shared loader. Open the notebooks from this checkout to refit models on the frozen inputs. The selected CatBoost model is from the CPU run `20261030T093110_767844Z`. The two CatBoost trial tables capture the CPU and GPU validation searches. CART comes from run `full_validation_20261030T093210Z_4b25cef0`, with its validation search in `reproduction/models/cart/`.
-- `reproduction/constraints.txt` records the core package versions from the selected runs, which used Python 3.12.10. `reproduction/SHA256SUMS` identifies the frozen inputs, fitted models, and prediction exports.
-- To rerun RDFRules inference, expose `data/original_train.ttl`, `data/original_test_true.ttl`, and `reproduction/ruleset_obo_pruned.ndjson` under the RDFRules server's virtual `/kg-microbe/` directory, using their original basenames. Run `pipelines/evaluation.json` or `pipelines/evaluation_maximum.json`. Both apply a minimum support of five and merge the training and test graphs for prediction. The exact deployed RDFRules build used for the retained runs and the full historical lineage of the saved pruned rules are unverified.
+- The tabular loader failed to decode GC-content identifiers present in the training graph, leaving all four columns zero during fitting. Validation and test tables retained their original GC-content values. The reported scores use the fitted models and feature preparation documented here.
+- `reproduction/constraints.txt` records the core package versions from the selected runs, which used Python 3.12.10. [`reproduction/SHA256SUMS`](reproduction/SHA256SUMS) identifies the frozen inputs, fitted models, and prediction exports.
 
-`pipelines/` also includes the pruning, rule-display, and example prediction configurations. The example prediction uses support strictly greater than five. The benchmark uses support of at least five.
+## RDFRules pipelines
+
+For the reported benchmark, expose `data/original_train.ttl`, `data/original_test_true.ttl`, and `reproduction/ruleset_obo_pruned.ndjson` under the RDFRules server's virtual `/kg-microbe/` directory using their original basenames. Run [`evaluation.json`](pipelines/evaluation.json) for noisy-OR or [`evaluation_maximum.json`](pipelines/evaluation_maximum.json) for maximum confidence. Both configurations require training support of at least five and merge the training and test graphs for prediction. The exact deployed RDFRules build and the full historical lineage of the saved pruned rules are unverified.
+
+### Inspection and historical examples
+
+- [`display_rules.json`](pipelines/display_rules.json) loads the released training graph and saved pruned rules through the same virtual paths. It recomputes support with a minimum of five and returns rules for inspection.
+- [`prediction.json`](pipelines/prediction.json) is a single-organism noisy-OR example. It uses the saved pruned rules and the historical `kg_mic.ttl` graph, which is outside this release. It filters stored support strictly above five and displays up to ten supporting rules per prediction.
+- [`pruning.json`](pipelines/pruning.json) records an earlier workflow using `kgm_train.ttl` and the unpruned `ruleset_new_try2.ndjson`, both outside this release. It computes PCA confidence with a minimum of 0.01, sorts by PCA confidence, prunes by coverage of existing triples, computes lift, and exports `ruleset_new_try_2_pruned.ndjson`.
 
 The current benchmark and the earlier 10-class work use different fitted models. See [legacy notebooks](legacy/README.md) for historical provenance.
